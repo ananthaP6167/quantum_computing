@@ -1,0 +1,178 @@
+RUN LOG — V2 gating check, 2026-12-16T22:39Z
+Fast checks are re-run here; the long runs (K=16 exhaustive, K=20 sampled, per-cut recording) are summarised from their saved result files.
+
+================ python3 sanity_tests.py ================
+sanity tests passed: product state, planted pair, complement symmetry
+
+================ python3 reproduce_v1_check.py ================
+Reproduce V1 centre cut (mean over the same 30 seeded realizations)
+ K=16 lognormal 0.3: mine={'1e-02': 216.47, '1e-03': 247.43, '1e-06': 255.97, '1e-10': 256.0} S=1.472
+            V1  ={'1e-02': 216.47, '1e-03': 247.43, '1e-06': 255.97, '1e-10': 256.0} S=1.472  MATCH
+ K=16 binomial 0.4: mine={'1e-02': 211.4, '1e-03': 246.53, '1e-06': 255.93, '1e-10': 256.0} S=0.598
+            V1  ={'1e-02': 211.4, '1e-03': 246.53, '1e-06': 255.93, '1e-10': 256.0} S=0.598  MATCH
+ K=12 binomial 0.2: mine={'1e-02': 53.63, '1e-03': 62.0, '1e-06': 64.0, '1e-10': 64.0} S=1.785
+            V1  ={'1e-02': 53.63, '1e-03': 62.0, '1e-06': 64.0, '1e-10': 64.0} S=1.785  MATCH
+ K=20 lognormal 0.5: mine={'1e-02': 825.83, '1e-03': 975.07, '1e-06': 1023.67, '1e-10': 1024.0} S=2.647
+            V1  ={'1e-02': 825.83, '1e-03': 975.07, '1e-06': 1023.67, '1e-10': 1024.0} S=2.647  MATCH
+ALL MATCH
+
+================ python3 balanced_tree_edges.py ================
+Balanced binary tree, natural order, K=16: 29 distinct edges; 7 are chain cuts, 22 are not
+
+lognormal 0.01   (ratio = bond dim / max possible on that edge; mean over edges of that type x 10 realizations)
+   block           type  max  exact  @1e-6  @1e-3  @1e-2 min@1e-2
+       8  prefix/suffix  256  1.000  1.000  0.932  0.682    0.680
+       4       interior   16  1.000  1.000  1.000  1.000    1.000
+       4  prefix/suffix   16  1.000  1.000  1.000  1.000    1.000
+       2       interior    4  1.000  1.000  1.000  1.000    1.000
+       2  prefix/suffix    4  1.000  1.000  1.000  1.000    1.000
+       1       interior    2  1.000  1.000  1.000  1.000    1.000
+       1  prefix/suffix    2  1.000  1.000  1.000  1.000    1.000
+
+lognormal 0.3   (ratio = bond dim / max possible on that edge; mean over edges of that type x 10 realizations)
+   block           type  max  exact  @1e-6  @1e-3  @1e-2 min@1e-2
+       8  prefix/suffix  256  1.000  1.000  0.964  0.838    0.812
+       4       interior   16  1.000  1.000  1.000  1.000    1.000
+       4  prefix/suffix   16  1.000  1.000  1.000  1.000    1.000
+       2       interior    4  1.000  1.000  1.000  1.000    1.000
+       2  prefix/suffix    4  1.000  1.000  1.000  1.000    1.000
+       1       interior    2  1.000  1.000  1.000  1.000    1.000
+       1  prefix/suffix    2  1.000  1.000  1.000  1.000    1.000
+
+lognormal 0.5   (ratio = bond dim / max possible on that edge; mean over edges of that type x 10 realizations)
+   block           type  max  exact  @1e-6  @1e-3  @1e-2 min@1e-2
+       8  prefix/suffix  256  1.000  1.000  0.961  0.830    0.789
+       4       interior   16  1.000  1.000  1.000  1.000    1.000
+       4  prefix/suffix   16  1.000  1.000  1.000  1.000    1.000
+       2       interior    4  1.000  1.000  1.000  1.000    1.000
+       2  prefix/suffix    4  1.000  1.000  1.000  1.000    1.000
+       1       interior    2  1.000  1.000  1.000  1.000    1.000
+       1  prefix/suffix    2  1.000  1.000  1.000  1.000    1.000
+
+binomial 0.45   (ratio = bond dim / max possible on that edge; mean over edges of that type x 10 realizations)
+   block           type  max  exact  @1e-6  @1e-3  @1e-2 min@1e-2
+       8  prefix/suffix  256  1.000  0.999  0.944  0.744    0.742
+       4       interior   16  1.000  1.000  1.000  1.000    1.000
+       4  prefix/suffix   16  1.000  1.000  1.000  1.000    1.000
+       2       interior    4  1.000  1.000  1.000  1.000    1.000
+       2  prefix/suffix    4  1.000  1.000  1.000  1.000    1.000
+       1       interior    2  1.000  1.000  1.000  1.000    1.000
+       1  prefix/suffix    2  1.000  1.000  1.000  1.000    1.000
+
+binomial 0.4   (ratio = bond dim / max possible on that edge; mean over edges of that type x 10 realizations)
+   block           type  max  exact  @1e-6  @1e-3  @1e-2 min@1e-2
+       8  prefix/suffix  256  1.000  1.000  0.963  0.826    0.824
+       4       interior   16  1.000  1.000  1.000  1.000    1.000
+       4  prefix/suffix   16  1.000  1.000  1.000  1.000    1.000
+       2       interior    4  1.000  1.000  1.000  1.000    1.000
+       2  prefix/suffix    4  1.000  1.000  1.000  1.000    1.000
+       1       interior    2  1.000  1.000  1.000  1.000    1.000
+       1  prefix/suffix    2  1.000  1.000  1.000  1.000    1.000
+
+binomial 0.2   (ratio = bond dim / max possible on that edge; mean over edges of that type x 10 realizations)
+   block           type  max  exact  @1e-6  @1e-3  @1e-2 min@1e-2
+       8  prefix/suffix  256  1.000  1.000  0.951  0.798    0.797
+       4       interior   16  1.000  1.000  1.000  1.000    1.000
+       4  prefix/suffix   16  1.000  1.000  1.000  1.000    1.000
+       2       interior    4  1.000  1.000  1.000  1.000    1.000
+       2  prefix/suffix    4  1.000  1.000  1.000  1.000    1.000
+       1       interior    2  1.000  1.000  1.000  1.000    1.000
+       1  prefix/suffix    2  1.000  1.000  1.000  1.000    1.000
+
+
+================ python3 small_intermittency.py ================
+Lognormal, K=16, centre cut (max 256), mean over 5 realizations
+ lambda^2  bulk weight 1-rho^n  exact  chi@1e-6  chi@1e-3  chi@1e-2
+    0e+00             0.00e+00      1       1.0       1.0       1.0
+    1e-09             1.00e-09    256     218.2       1.0       1.0
+    1e-07             1.00e-07    256     248.4       1.0       1.0
+    1e-06             1.00e-06    256     252.2       1.2       1.0
+    1e-05             1.00e-05    256     254.6      89.8       1.0
+    1e-04             1.00e-04    256     255.6     175.8       1.2
+    1e-03             9.99e-04    256     255.8     218.4      89.4
+    1e-02             9.90e-03    256     255.8     238.4     174.4
+
+================ python3 summarize_results.py ================
+K=12: 225170 bipartition measurements, rank-deficient: 0
+   smallest possible value of a network's largest bond dimension   [max possible 64]
+   cell                D1    rho | any chain order @1e-2 @1e-3 | any binary tree @1e-2 @1e-3 | natural chain @1e-2 @1e-3 | share of balanced cuts below natural @1e-2
+   lognormal 0.01   0.996 0.9988 |              43    58 |              15    16 |          44.1  59.7 | 0.703
+   lognormal 0.05   0.983 0.9939 |              50    60 |              16    16 |          51.7  61.4 | 0.088
+   lognormal 0.1    0.966 0.9881 |              52    60 |              16    16 |          53.7  62.0 | 0.084
+   lognormal 0.15   0.951 0.9827 |              53    61 |              16    16 |          54.9  62.3 | 0.100
+   lognormal 0.3    0.910 0.9676 |              51    61 |              16    16 |          55.2  62.2 | 0.178
+   lognormal 0.5    0.865 0.9501 |              51    61 |              16    16 |          54.7  62.3 | 0.098
+   binomial 0.45    0.993 0.9975 |              47    59 |              16    16 |          48.1  60.6 | 0.540
+   binomial 0.4     0.971 0.9899 |              52    60 |              16    16 |          53.3  62.1 | 0.166
+   binomial 0.35    0.934 0.9770 |              54    61 |              16    16 |          55.0  62.3 | 0.002
+   binomial 0.3     0.881 0.9583 |              55    61 |              16    16 |          55.4  62.1 | 0.013
+   binomial 0.2     0.722 0.9000 |              53    61 |              16    16 |          53.5  61.9 | 0.002
+
+K=16: 393204 bipartition measurements, rank-deficient: 0
+   smallest possible value of a network's largest bond dimension   [max possible 256]
+   cell                D1    rho | any chain order @1e-2 @1e-3 | any binary tree @1e-2 @1e-3 | natural chain @1e-2 @1e-3 | share of balanced cuts below natural @1e-2
+   lognormal 0.01   0.996 0.9988 |             173   237 |              60    64 |         174.7 238.7 | 0.033
+   lognormal 0.3    0.910 0.9676 |             210   245 |              62    64 |         215.7 247.0 | 0.007
+   binomial 0.45    0.993 0.9975 |             190   241 |              62    64 |         190.3 241.3 | 0.007
+   binomial 0.2     0.722 0.9000 |             204   243 |              63    64 |         204.3 243.7 | 0.000
+
+K=20 balanced cuts, fraction of 1024  (columns: @1e-2  @1e-3  @1e-6  exact  entropy)
+  lognormal|0.3
+     natural (coarsest 10 | finest 10)    0.836  0.962  1.000  1.000  2.02
+     interleaved (even | odd scales)      0.877  0.974  1.000  1.000  2.72
+     5 coarsest + 5 finest | middle 10    0.869  0.972  1.000  1.000  2.47
+     pairs (0,1,4,5,8,9,...)              0.877  0.974  1.000  1.000  2.71
+     150 random: min                      0.854  0.968  0.999  1.000  2.28
+                 median                   0.875  0.973  1.000  1.000  2.66
+  binomial|0.2
+     natural (coarsest 10 | finest 10)    0.758  0.936  1.000  1.000  3.54
+     interleaved (even | odd scales)      0.872  0.972  1.000  1.000  4.50
+     5 coarsest + 5 finest | middle 10    0.836  0.961  1.000  1.000  4.00
+     pairs (0,1,4,5,8,9,...)              0.864  0.970  1.000  1.000  4.49
+     150 random: min                      0.802  0.950  0.999  1.000  3.94
+                 median                   0.861  0.969  1.000  1.000  4.40
+
+================ python3 structure_check.py 16 10 ================
+K=16, centre cut k=8.  measured vs node-mass model, mean over 10 realizations
+cell             rho^n th    meas | top eig   model | S meas  model | chi@1e-2   model | chi@1e-3   model | log-corr tail
+lognormal 0.01     0.9901  0.9901 |  0.9902  0.9901 |  0.097  0.110 |    174.5   252.2 |    238.5   256.0 |         0.968
+lognormal 0.1      0.9090  0.9085 |  0.9090  0.9096 |  0.683  0.785 |    211.5   254.5 |    246.6   256.0 |         0.967
+lognormal 0.3      0.7682  0.7675 |  0.7718  0.7705 |  1.465  1.692 |    214.6   252.1 |    246.9   256.0 |         0.984
+lognormal 0.5      0.6637  0.6636 |  0.6705  0.6688 |  1.940  2.213 |    212.5   250.2 |    246.0   256.0 |         0.980
+binomial 0.45      0.9801  0.9801 |  0.9802  0.9802 |  0.181  0.206 |    190.5   254.0 |    241.6   256.0 |         0.926
+binomial 0.35      0.8299  0.8300 |  0.8313  0.8313 |  1.150  1.328 |    216.9   255.0 |    247.7   256.0 |         0.951
+binomial 0.2       0.4305  0.4306 |  0.4612  0.4593 |  2.635  2.889 |    204.3   245.0 |    243.5   256.0 |         0.966
+
+================ python3 structure_check.py 20 3 ================
+K=20, centre cut k=10.  measured vs node-mass model, mean over 3 realizations
+cell             rho^n th    meas | top eig   model | S meas  model | chi@1e-2   model | chi@1e-3   model | log-corr tail
+lognormal 0.01     0.9876  0.9876 |  0.9877  0.9877 |  0.130  0.152 |    695.7  1009.7 |    952.3  1024.0 |         0.970
+lognormal 0.1      0.8876  0.8871 |  0.8879  0.8878 |  0.930  1.104 |    844.0  1015.0 |    985.0  1024.0 |         0.986
+lognormal 0.3      0.7192  0.7193 |  0.7206  0.7199 |  2.021  2.380 |    859.7  1008.7 |    986.7  1023.7 |         0.987
+lognormal 0.5      0.5991  0.5983 |  0.6032  0.6009 |  2.658  3.070 |    825.0   984.7 |    973.7  1022.3 |         0.994
+binomial 0.45      0.9752  0.9752 |  0.9752  0.9752 |  0.244  0.286 |    759.0  1015.0 |    966.7  1024.0 |         0.951
+binomial 0.35      0.7922  0.7922 |  0.7927  0.7926 |  1.571  1.853 |    858.7  1015.0 |    988.0  1024.0 |         0.959
+binomial 0.2       0.3487  0.3486 |  0.3649  0.3638 |  3.534  3.864 |    776.7   957.0 |    958.0  1020.0 |         0.973
+
+================ python3 shuffle_control.py 16 10 ================
+K=16 centre cut (max 256); mean over 10 realizations.   cascade | shuffled
+cell                 entropy (nats)     chi@1e-2 / max     chi@1e-3 / max   top Schmidt weight
+lognormal 0.01       0.10 | 0.18       0.682 | 0.813      0.932 | 0.961       0.990 | 0.982   
+lognormal 0.1        0.68 | 1.41       0.826 | 0.913      0.963 | 0.982       0.909 | 0.814   
+lognormal 0.3        1.46 | 2.76       0.838 | 0.934      0.964 | 0.987       0.772 | 0.586   
+lognormal 0.5        1.94 | 3.50       0.830 | 0.939      0.961 | 0.988       0.670 | 0.439   
+binomial 0.45        0.18 | 0.36       0.744 | 0.855      0.944 | 0.970       0.980 | 0.961   
+binomial 0.35        1.15 | 2.17       0.847 | 0.928      0.968 | 0.985       0.831 | 0.691   
+binomial 0.2         2.64 | 4.43       0.798 | 0.942      0.951 | 0.989       0.461 | 0.192   
+
+================ python3 shuffle_control.py 20 3 ================
+K=20 centre cut (max 1024); mean over 3 realizations.   cascade | shuffled
+cell                 entropy (nats)     chi@1e-2 / max     chi@1e-3 / max   top Schmidt weight
+lognormal 0.01       0.13 | 0.26       0.679 | 0.827      0.930 | 0.963       0.988 | 0.976   
+lognormal 0.1        0.93 | 1.85       0.824 | 0.916      0.962 | 0.982       0.888 | 0.792   
+lognormal 0.3        2.02 | 3.66       0.840 | 0.936      0.964 | 0.987       0.721 | 0.538   
+lognormal 0.5        2.66 | 4.78       0.806 | 0.942      0.951 | 0.988       0.603 | 0.357   
+binomial 0.45        0.24 | 0.51       0.741 | 0.865      0.944 | 0.971       0.975 | 0.951   
+binomial 0.35        1.57 | 3.05       0.839 | 0.931      0.965 | 0.985       0.793 | 0.628   
+binomial 0.2         3.53 | 5.90       0.758 | 0.944      0.936 | 0.988       0.365 | 0.123   
+

@@ -154,12 +154,18 @@ One thing to watch from V1's own table: at loose tolerance the fraction of the m
 
 ```bash
 cd v2/ttn_gate
-python3 run_all_bipartitions.py 12 10 results_E2_all_bipartitions_K12.json          # ~40 s
-python3 run_all_bipartitions.py 16 3 results_E2_all_bipartitions_K16.json lognormal:0.01 lognormal:0.3 binomial:0.45 binomial:0.2   # ~20 min
-python3 run_sampled_K20.py 150      # ~4 min
-python3 structure_check.py 20 3     # overlap formula and node-mass model
-python3 shuffle_control.py 20 3     # cascade vs shuffled copy
+python3 sanity_tests.py             # the arbitrary-cut measurement itself (product state, planted pair)
+python3 reproduce_v1_check.py       # matches V1's sweep file at the centre cut
+python3 balanced_tree_edges.py      # §2: all 29 edges of the balanced tree at K=16
+python3 run_all_bipartitions.py 12 10 results_E2_all_bipartitions_K12.json          # §3, ~40 s
+python3 run_all_bipartitions.py 16 3 results_E2_all_bipartitions_K16.json lognormal:0.01 lognormal:0.3 binomial:0.45 binomial:0.2   # §3, ~20 min
+python3 run_sampled_K20.py 150      # §3, ~4 min
+python3 record_balanced_cuts_K16.py # data behind fig1, ~5 min
+python3 structure_check.py 20 3     # §4: overlap formula and node-mass model
+python3 shuffle_control.py 20 3     # §4: cascade vs shuffled copy
+python3 small_intermittency.py      # §4: the "jump at zero"
+python3 summarize_results.py        # prints the §3 tables from the saved result files
 python3 make_figures.py
 ```
 
-All runs use V1's `cascade.py` and seed protocol unchanged. `bipartitions.py` holds the measurement; its centre-cut output matches V1's sweep file to two decimals.
+All runs use V1's `cascade.py` and seed protocol unchanged. `bipartitions.py` holds the measurement; its centre-cut output matches V1's sweep file to two decimals. `run_log.txt` holds the console output of every check; re-running the fast ones reproduced the saved result files exactly.
