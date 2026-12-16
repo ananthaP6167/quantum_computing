@@ -58,6 +58,9 @@ paper/
   quantum_full_paper.pdf          Combined paper, 55pp (Part 1 architectural perspective + Part 2 PoC measurement; SSRN 6874958)
   quantum_executive_summary.pdf   Executive summary, 7pp (includes the PoC-results loading-layer update)
   figures/                        Paper diagrams (cover, architecture, signal pipeline, compressibility result)
+source/                           Authored markdown behind the papers (see source/README.md)
+handoff/                          Orientation for future sessions: HANDOFF.md, V2_followups.md, prior build handoff
+archive/                          Superseded paper versions (see archive/README.md)
 ```
 
 ## Reproducing the result
