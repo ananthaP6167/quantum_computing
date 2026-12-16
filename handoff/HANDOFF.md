@@ -162,13 +162,13 @@ from the paper's scope section — check `V2_followups.md` directly rather than 
 ## 5. Outreach & people (status)
 
 - **Steve Herbert** (Quantinuum) — author of the 2021 no-go theorem (Grover–Rudolph loading
-  bottleneck) that the paper engages. Replied on LinkedIn ("will try to take a look"). A
-  content-bearing follow-up on the §6.4 TTN-topology question was the plan; window opened
-  mid-2026 and has been quiet — decide whether to revive or let lie.
+  bottleneck) that the paper engages. Replied on LinkedIn ("will try to take a look") and did
+  not come back; no further contact as of Dec 2026. Thread is dormant.
 - **SSRN 6874958** — Distributed. Early views-up/downloads-flat pattern was diagnosed as
   crawler/bot traffic (consistent with the pre-registered warning).
-- **LinkedIn results post** — planned, not done. Natural visual is
-  `paper/figures/compressibility_vs_intermittency_K20.png` (annotate the axes for a lay scroll).
+- **LinkedIn results post** — published (~June 2026), "Quantum-Augmented Risk — PoC Results."
+  Same framing as the paper: loading-layer question reopens, necessary not sufficient, no
+  quantum-advantage claim.
 - SSRN quotable only for gate-model / trapped-ion firms (Quantinuum, IonQ); NOT for annealing
   (D-Wave — different paradigm).
 
