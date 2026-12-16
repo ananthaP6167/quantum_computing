@@ -106,6 +106,11 @@ so every number regenerates exactly. Brute-force SVD is memory-infeasible above 
 
 ## 4. V2 — scope and sequencing (NOT started)
 
+> **Update 2026-12-16 (branch `v2-ttn-gate`, pending review).** The gating question below has
+> been worked. Result: Entry 1 closes without a tree-network build, Entry 8 is explained, and
+> Entry 6 is not feasible as designed. Read `v2/ttn_gate/FINDINGS.md` before using the scope
+> and sequencing in this section, which predate that result.
+
 Full detail in `handoff/V2_followups.md` (8 entries, dated, with out-of-scope rationale + path).
 Working scope settled in planning (Dec 2026):
 
