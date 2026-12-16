@@ -2,12 +2,12 @@
 
 **Anantha Padmanabhan**
 *Founder and Principal Researcher, Capital Markets AI*
-*capmarkets-ai.com*
+[capmarkets-ai.com](https://capmarkets-ai.com)
 *June 2026*
 
 ![Cover Diagram: The Conceptual Synthesis of Risk, Intelligence, and Quantum Streams — A Layered Architectural Perspective](cover_diagram.png)
 
------
+<!-- pagebreak -->
 
 This document combines two complementary works on quantum-augmented risk management for capital markets, presented together as a single citable artifact.
 
@@ -15,11 +15,15 @@ This document combines two complementary works on quantum-augmented risk managem
 
 **Part 2: Empirical Loading-Layer Measurement.** The empirical companion. A direct numerical measurement of whether the multifractal cascade — the foundation of Part 1's risk-modeling layer — is efficiently representable as a matrix product state. This measurement was identified in Part 1 §8 Q1 as the experiment that would settle one of the architecture's central open questions; Part 2 reports its execution and result.
 
------
+<!-- pagebreak -->
 
 ## Combined Abstract
 
 This document combines an architectural framework for quantum-augmented capital-markets risk management with an empirical measurement that updates one of the framework's central open questions. **Part 1** articulates a three-stream synthesis — multifractal mathematics (production-ready), LLM agentic AI (production-ready), and quantum compute (research-stage, structurally positioned for future absorption) — integrated through an event-mesh substrate connecting on-premises trading infrastructure to cloud-mediated compute. **Part 2** reports a direct numerical measurement of whether the multifractal cascade underlying Part 1's risk-modeling layer is efficiently representable as a matrix product state. The measurement was specified in Part 1 §8 Q1 as the experiment that would settle the loading-layer question; its result — that bond dimension saturates the maximum possible value 2^(K/2) at every nonzero intermittency tested up to K = 20, for both lognormal and conservative-binomial multiplier laws, and by deductive extension also for the balanced binary tree tensor network with natural qubit ordering — reopens the loading-layer question as a candidate location for quantum advantage. The architecture now carries two open quantum-advantage questions rather than one. The two-stream classical architecture is deployable today regardless of how either quantum question ultimately resolves.
+
+<!-- pagebreak -->
+
+<!-- toc -->
 
 <!-- pagebreak -->
 
@@ -32,6 +36,8 @@ This document combines an architectural framework for quantum-augmented capital-
 This paper proposes a seven-layer architecture for capital markets risk computation that operates today on two production-ready streams — multifractal mathematics, mature since the late 1990s, and LLM agentic AI, production-deployable since 2024–2025 — while positioning a third, research-stage stream (quantum compute, with commercial pilots emerging) at a backend-agnostic tail-sampling solver to absorb its potential advantage if and when commercial viability arrives. The architecture advances a conditional technical hypothesis — that the multifractal cascade structure may admit efficient hierarchical quantum state preparation, offering a possible escape from the loading bottleneck (Herbert 2021) for fat-tailed distributions — but treats it as open research whose value is contingent on the questions in Section 8, not as a load-bearing claim; the paper argues that any durable quantum advantage for this architecture would lie at the sampling layer rather than the loading layer, and that even this is genuinely open. The paper’s firmer contribution is the integration substrate connecting on-premises trading infrastructure to cloud-mediated quantum compute — the operational layer that the published quantum-finance literature systematically elides — and the articulation of a structured research agenda, including the specific numerical experiments that would resolve its central open question. The architecture is agnostic across gate-model quantum backends and the research questions it identifies apply across vendors.
 
 -----
+
+<!-- pagebreak -->
 
 ## 1. Why the question matters now
 
@@ -52,6 +58,8 @@ The framework here is concerned with portfolio-level risk management — Value a
 The derivative-pricing line in quantum finance (Stamatopoulos et al. 2020, Chakrabarti et al. 2021) is cited here for its algorithmic contributions — amplitude estimation as a primitive, end-to-end resource analysis under fault-tolerant assumptions — rather than for its foundational framework. The architecture proposed here engages with risk distributions directly, sitting upstream of the Black-Scholes-Merton-tradition debate.
 
 -----
+
+<!-- pagebreak -->
 
 ## 2. The compute stack today: CPU → GPU → Quantum
 
@@ -74,6 +82,8 @@ This is the central honest framing: GPU shifts the cost of feasibility downward;
 These differences together support the qualitative-versus-quantitative framing. GPU and quantum are not different points on the same compute axis; they sit on different axes. Where the precision requirement is modest, GPU dominates and quantum cannot compete, regardless of dimensionality or separability. Where the workload involves deep tails at high precision on memoryful, fat-tailed processes, the asymptotic argument tilts toward quantum — subject to the practical constraints addressed in the next section.
 
 -----
+
+<!-- pagebreak -->
 
 ## 3. Where quantum advantage matters in risk management
 
@@ -107,6 +117,8 @@ Current quantum hardware adds additional constraints. Two-qubit gate error rates
 The architectural implication is straightforward. A capital markets risk architecture proposed in 2026 cannot reasonably claim near-term commercial advantage from quantum compute. What it can do — and what this paper proposes — is position the quantum layer at the right architectural point so that the system operates today on classical compute and is structurally prepared to absorb quantum advantage when commercial viability arrives. The architectural value is in the positioning, not in current deployment.
 
 -----
+
+<!-- pagebreak -->
 
 ## 4. Where multifractal mathematics fits
 
@@ -155,6 +167,8 @@ The multifractal-plus-LLM framework that this architecture extends has been deve
 These prior works do not propose quantum extensions. The current paper extends the architectural framework to engage with the quantum compute layer as a potential L2 backend, articulating the structural reasons for the coupling and the open research questions it raises.
 
 -----
+
+<!-- pagebreak -->
 
 ## 5. The LLM orchestration layer
 
@@ -214,6 +228,8 @@ The orchestration pattern described here has been implemented as a classical sof
 
 -----
 
+<!-- pagebreak -->
+
 ## 6. Layered architecture sketch
 
 The layered model described in this section is a proposed design, not a deployed system; the present-tense description that follows characterizes how the architecture is intended to operate rather than asserting a built artifact. With that framing understood, the description is stated directly for clarity. The architecture comprises seven layers, six numbered (L0 through L5) plus an intermediate integration substrate layer (L4.5) that connects the application-layer stack to the financial institution’s trading and risk infrastructure.
@@ -238,6 +254,8 @@ The layers, top to bottom:
 The LLM at L4 does not influence backend selection. The architectural commitment is that backend routing is a technical decision at the compute layer, not a governance decision at the orchestration layer. Today, all routing decisions resolve to the GPU backend because the quantum backend is not yet commercially viable. The architecture is designed so that future quantum-backend availability requires no changes to L3, L4, L4.5, or L5 — only the routing rule at L2 expands.
 
 -----
+
+<!-- pagebreak -->
 
 ## 7. Integration architecture: connecting quantum compute to trading and risk infrastructure
 
@@ -286,13 +304,13 @@ Three operational realities shape the integration substrate design:
 
 **Quantum compute cost as a routing constraint, and the asynchronous decoupling it requires.** Per-circuit execution cost on quantum cloud services is non-trivial today and will remain so for several years. The cost structure differs fundamentally from cloud classical compute (per-second VM time) — quantum cost scales with shots executed per circuit, and shot counts for production-grade Value at Risk computations are large. The architectural response is intelligent batching and request aggregation. It is important to be explicit that this batching places the quantum-augmented path entirely outside the event mesh’s low-latency streaming loop: the quantum path is asynchronous and decoupled, triggered as low-frequency batch operations (for example hourly or end-of-day) to optimize shot-budget economics. There is no near-real-time quantum-augmented routing, and the architecture does not claim one. The event mesh’s low-latency synchronous paths (Section 7.3) serve the classical pre-trade and intraday-refresh cadences exclusively; the quantum path consumes aggregated risk-factor states from the mesh on a batch schedule and returns results that update limit allocations and capital figures asynchronously. This separation eliminates any pipeline-stall tension: the streaming substrate is never asked to hold back exposure updates to accumulate a quantum batch, because the quantum batch is assembled on its own clock from the durable state the mesh already maintains, not from the synchronous path. The L2 backend-selection logic uses these batched aggregations to determine when quantum routing is economically justified versus when classical Monte Carlo on the fast path is the appropriate path.
 
-<!-- PAGEBREAK -->
-
 ### 7.5 Why this layer is load-bearing
 
 The integration substrate is the layer that distinguishes a deployable architecture from a research demonstration. Without it, the quantum compute layer is operationally unreachable from the trading and risk infrastructure that exists at financial institutions, and even the classical two-stream architecture cannot connect to live trading and risk systems. This layer is where the bulk of the engineering work, regulatory engagement, and institutional risk management actually happens — and where the published quantum-finance literature, written largely from the technology side, has its largest blind spot. The architectural contribution of this paper is not just “use quantum compute for tail risk”; it is the recognition that the integration substrate is the precondition for any of the streams to deliver value inside a real institution.
 
 -----
+
+<!-- pagebreak -->
 
 ## 8. Open questions: a research agenda
 
@@ -305,7 +323,7 @@ This question is empirically approachable, and specifying the experiment is itse
 <!-- PAGEBREAK -->
 
 
-*Empirical update — Q1 sub-question (a).* The classical numerical tensor-network experiment described above as the empirical approach to Q1 has been executed and is reported as Part 2 of this combined document. The headline result for the matrix product state ansatz and the balanced binary tree tensor network with natural qubit ordering: bond dimension saturates the maximum possible value 2^(K/2) at every nonzero intermittency tested, K ≤ 20, both multiplier laws. The hypothesized "classically simulable at the loading layer" outcome is not supported by the present measurement under these ansatzes for the cases tested. Sub-question (a) is therefore answered negative under MPS / balanced-natural-ordering TTN; sub-questions (b), (c), and (d) remain open. See Part 2 for full result, scope, and limitations.
+**Empirical update — Q1 sub-question (a).** The classical numerical tensor-network experiment described above as the empirical approach to Q1 has been executed and is reported as Part 2 of this combined document. The headline result for the matrix product state ansatz and the balanced binary tree tensor network with natural qubit ordering: bond dimension saturates the maximum possible value 2^(K/2) at every nonzero intermittency tested, K ≤ 20, both multiplier laws. The hypothesized "classically simulable at the loading layer" outcome is not supported by the present measurement under these ansatzes for the cases tested. Sub-question (a) is therefore answered negative under MPS / balanced-natural-ordering TTN; sub-questions (b), (c), and (d) remain open. See Part 2 for full result, scope, and limitations.
 
 **Q2 — Verifiability under shot noise.** How does Bar 2 forward discipline extend to probabilistic quantum compute? What is the reproducibility unit when the quantum backend’s output is a Value at Risk estimate plus confidence interval rather than a deterministic value? How does the model-risk-management audit trail compose when results include circuit specification, shot budget, hardware identifier, and calibration snapshot?
 
@@ -324,6 +342,8 @@ This question is empirically approachable, and specifying the experiment is itse
 **Q9 — Realistic deployment timeline.** Expert estimates of when quantum hardware delivers commercial advantage for the specific application classes addressed here vary widely. Three-year horizons are aggressive; seven-year horizons are defensible; fifteen-year horizons capture the broader uncertainty band. The architecture’s value depends on its preparation for an outcome whose timing is genuinely uncertain.
 
 -----
+
+<!-- pagebreak -->
 
 ## 9. Closing
 
@@ -403,7 +423,7 @@ The von Neumann entanglement entropy is also recorded at every cut as a continuo
 
 **Sweep parameters.** The principal sweep uses cascade depths K ∈ {4, 8, 12, 16, 20}, R = 30 realizations per cell, both multiplier laws, and intermittency grids λ² ∈ {0.01, 0.05, 0.10, 0.15, 0.30, 0.50} for lognormal and p ∈ {0.50, 0.45, 0.40, 0.35, 0.30, 0.20} for binomial. K = 20 is the upper bound at which brute-force SVD on the 2^K amplitude vector remains tractable in memory; the extension to higher K via Tensor Cross Interpolation (TCI) on the QTT (Núñez Fernández et al. 2022) is a natural follow-up not undertaken in this paper.
 
-**Code availability.** All cascade-construction, measurement, sweep, and analysis code is implemented in Python (numpy, scipy, matplotlib) and is available from the author on request, with a planned public release under a permissive open-source license alongside the SSRN posting. The deterministic seed protocol ensures that any reported numerical result can be regenerated by a reader who runs the same (K, law, intermittency, realization-index) tuple.
+**Code availability.** All cascade-construction, measurement, sweep, and analysis code is implemented in Python (numpy, scipy, matplotlib) and is available from the author on request. The deterministic seed protocol ensures that any reported numerical result can be regenerated by a reader who runs the same (K, law, intermittency, realization-index) tuple.
 
 ## 4. Results
 
@@ -661,6 +681,8 @@ Acronyms organized by domain. Each entry: term, expansion, brief definition.
 - **SVD** — Singular Value Decomposition. Standard matrix factorization underlying the measurement of bond dimension; singular value count above a tolerance ε measures the rank of the bipartition matrix.
 - **fBm** — Fractional Brownian motion. Gaussian, monofractal process indexed by the Hurst exponent H; composes with the multifractal cascade to produce the MMAR price process X(t) = B_H(θ(t)).
 
+<!-- pagebreak -->
+
 **AI and orchestration**
 
 - **LLM** — Large Language Model. Class of AI systems that produce structured outputs from textual inputs.
@@ -693,6 +715,8 @@ Acronyms organized by domain. Each entry: term, expansion, brief definition.
 - **MAS** — Monetary Authority of Singapore.
 - **SR 11-7** — U.S. Federal Reserve Supervisory Guidance on Model Risk Management.
 - **TRIM** — Targeted Review of Internal Models. European Central Bank framework for internal model approval.
+
+<!-- pagebreak -->
 
 **Capital markets**
 

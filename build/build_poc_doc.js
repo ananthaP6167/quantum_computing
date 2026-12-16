@@ -1,25 +1,43 @@
-// build_poc_doc.js — convert the PoC scoping markdown to a paginated docx
+// build_poc_doc.js — convert the combined-paper markdown to a paginated docx.
+// Supports: **bold**/*italic*/`code`, [text](url) hyperlinks, images, tables,
+// <!-- pagebreak --> and <!-- toc --> markers, and a page-number footer.
+// The ToC is rendered from a sidecar toc_entries.json produced by the two-pass
+// driver build_with_toc.py (LibreOffice will not auto-populate a native ToC field).
 const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType,
   LevelFormat, BorderStyle, PageOrientation, ImageRun,
   Table, TableRow, TableCell, WidthType, ShadingType,
+  ExternalHyperlink, TableOfContents, Footer, PageNumber, UnderlineType,
+  TabStopType, LeaderType,
 } = require("docx");
 
 const SRC = process.argv[2];
 const OUT = process.argv[3];
+const FOOTER_TITLE = process.argv[4] || ""; // optional: running footer title before page number
 
 const md = fs.readFileSync(SRC, "utf-8");
 
-// --- Inline parser: splits a string of markdown into TextRuns honoring **bold**, *italic*, `code`.
+// --- Inline parser: splits a string of markdown into TextRuns honoring
+// [text](url), **bold**, *italic*, `code`.
 function inlineRuns(text, baseOpts = {}) {
   const runs = [];
-  // Tokenize: match **...**, *...*, `...`, or any other text up to the next marker.
-  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|[^*`]+)/g;
+  // Tokenize: match [text](url), **...**, *...*, `...`, runs of normal chars, or any single char.
+  // Link alternative is first so it wins; the catch-all excludes '[' so a link is never split.
+  const re = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|[^*`\[]+|[\s\S])/g;
   let m;
   while ((m = re.exec(text)) !== null) {
     const tok = m[1];
-    if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
+    const linkMatch = tok.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      runs.push(new ExternalHyperlink({
+        link: linkMatch[2],
+        children: [new TextRun({
+          text: linkMatch[1], color: "0563C1",
+          underline: { type: UnderlineType.SINGLE }, ...baseOpts,
+        })],
+      }));
+    } else if (tok.startsWith("**") && tok.endsWith("**") && tok.length > 4) {
       runs.push(new TextRun({ text: tok.slice(2, -2), bold: true, ...baseOpts }));
     } else if (tok.startsWith("*") && tok.endsWith("*") && tok.length > 2) {
       runs.push(new TextRun({ text: tok.slice(1, -1), italics: true, ...baseOpts }));
@@ -48,6 +66,7 @@ function hRule() {
 
 let i = 0;
 let h2Count = 0; // counter for H2 headings; first H2 gets no page break to avoid blank page after title
+let h1Count = 0; // counter for H1 headings; first H1 is the document title (excluded from ToC)
 while (i < lines.length) {
   const raw = lines[i];
   const line = raw.trim();
@@ -61,6 +80,36 @@ while (i < lines.length) {
       pageBreakBefore: true,
       children: [new TextRun("")],
     }));
+    i++; continue;
+  }
+
+  // Table of Contents marker: <!-- toc -->
+  // Title is a non-heading paragraph (so it is not listed). Entries are rendered from a
+  // sidecar toc_entries.json produced by the two-pass build driver, so page numbers are
+  // exact. On the first pass the file is absent and only the title is emitted.
+  if (/^<!--\s*toc\s*-->$/i.test(line)) {
+    children.push(new Paragraph({
+      spacing: { before: 120, after: 200 },
+      children: [new TextRun({ text: "Table of Contents", bold: true, size: 28, color: "1F3A5F", font: "Arial" })],
+    }));
+    const tocPath = require("path").join(require("path").dirname(SRC), "toc_entries.json");
+    if (fs.existsSync(tocPath)) {
+      const entries = JSON.parse(fs.readFileSync(tocPath, "utf-8"));
+      const RIGHT = 9360; // 6.5in content width, DXA
+      for (const e of entries) {
+        const isPart = e.level === 1;
+        children.push(new Paragraph({
+          tabStops: [{ type: TabStopType.RIGHT, position: RIGHT, leader: LeaderType.DOT }],
+          indent: { left: isPart ? 0 : 360 },
+          spacing: { before: isPart ? 140 : 30, after: 30, line: 276 },
+          children: [
+            new TextRun({ text: e.text, bold: isPart, size: 20, font: "Arial", color: isPart ? "1F3A5F" : "333333" }),
+            new TextRun({ text: "\t", size: 20, font: "Arial" }),
+            new TextRun({ text: String(e.page), size: 20, font: "Arial", color: isPart ? "1F3A5F" : "333333" }),
+          ],
+        }));
+      }
+    }
     i++; continue;
   }
 
@@ -166,10 +215,20 @@ while (i < lines.length) {
 
   // H1
   if (line.startsWith("# ") && !line.startsWith("## ")) {
-    children.push(new Paragraph({
-      heading: HeadingLevel.HEADING_1,
-      children: inlineRuns(line.slice(2)),
-    }));
+    h1Count++;
+    if (h1Count === 1) {
+      // Document title: render with Heading1 visual weight but NOT as a heading style,
+      // so it is excluded from the Table of Contents outline.
+      children.push(new Paragraph({
+        spacing: { before: 360, after: 200 },
+        children: inlineRuns(line.slice(2), { size: 32, bold: true, color: "1F3A5F" }),
+      }));
+    } else {
+      children.push(new Paragraph({
+        heading: HeadingLevel.HEADING_1,
+        children: inlineRuns(line.slice(2)),
+      }));
+    }
     i++; continue;
   }
   // H2 — top-level section heading. Page breaks only on major sections (the natural reader pauses);
@@ -243,7 +302,10 @@ while (i < lines.length) {
     i++; continue;
   }
 
-  // Plain paragraph (collect continuation lines until blank line or special marker)
+  // Plain paragraph. Bold lead-ins are no longer pinned with keepNext/keepLines:
+  // chaining consecutive bold-led paragraphs forced whole blocks to the next page,
+  // stranding a heading + one line with a large gap (e.g. the old 7.4 behavior).
+  // Word's default widow/orphan control prevents single-line orphans.
   const buf = [line];
   let j = i + 1;
   while (j < lines.length) {
@@ -255,27 +317,24 @@ while (i < lines.length) {
     if (/^[-*] /.test(next)) break;
     if (/^\d+\.\s/.test(next)) break;
     if (/^<!--\s*pagebreak\s*-->$/i.test(next)) break;
+    if (/^<!--\s*toc\s*-->$/i.test(next)) break;
     if (/^!\[/.test(next)) break;
     if (next.startsWith("|")) break;
     buf.push(next);
     j++;
   }
-  // Detect inline-heading lead-in: paragraph starts with **...** followed by content.
-  // These should stay with the next paragraph (keepNext) so they never orphan at page bottom.
   const paragraphText = buf.join(" ");
-  const hasInlineHeading = /^\*\*[^*]+\*\*/.test(paragraphText);
   children.push(new Paragraph({
     children: inlineRuns(paragraphText),
     spacing: { before: 80, after: 80, line: 300 },
     alignment: AlignmentType.LEFT,
-    keepNext: hasInlineHeading,
-    keepLines: hasInlineHeading,
   }));
   i = j;
 }
 
 // --- Build the document
 const doc = new Document({
+  features: { updateFields: true }, // so LibreOffice populates any native fields on PDF export
   styles: {
     default: { document: { run: { font: "Arial", size: 22 } } }, // 11pt
     paragraphStyles: [
@@ -306,6 +365,19 @@ const doc = new Document({
         size: { width: 12240, height: 15840 }, // US Letter
         margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 },
       },
+    },
+    footers: {
+      default: new Footer({
+        children: [new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: (FOOTER_TITLE
+            ? [new TextRun({ text: FOOTER_TITLE + " \u2014 ", size: 16, color: "808080", font: "Arial" })]
+            : []
+          ).concat([
+            new TextRun({ children: [PageNumber.CURRENT], size: 16, color: "808080", font: "Arial" }),
+          ]),
+        })],
+      }),
     },
     children,
   }],

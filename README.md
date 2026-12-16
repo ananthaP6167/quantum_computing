@@ -4,10 +4,12 @@ Supporting code, data, and papers for the empirical measurement of whether the
 multifractal cascade underlying the Multifractal Model of Asset Returns (MMAR) is
 efficiently representable as a matrix product state (MPS) / quantics tensor train (QTT).
 
-**SSRN:** paper 6874958 (*Quantum-Augmented Risk Management for Capital Markets: An
-Architectural Perspective and Empirical Loading-Layer Measurement*).
+**SSRN:** [paper 6874958](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6874958) —
+*Quantum-Augmented Risk Management for Capital Markets: An Architectural Perspective and
+Empirical Loading-Layer Measurement*.
 
-**Author:** Anantha Padmanabhan, Capital Markets AI — capmarkets-ai.com
+**Author:** Anantha Padmanabhan, Capital Markets AI —
+[capmarkets-ai.com/quantum-computing](https://capmarkets-ai.com/quantum-computing/)
 
 ---
 
@@ -20,6 +22,11 @@ accuracy tolerance ε ∈ {10⁻², 10⁻³, 10⁻⁶, 10⁻¹⁰}. The result h
 (a deductive consequence of which is that the balanced binary tree tensor network with
 natural qubit ordering also saturates), and is independent of cascade construction
 (conservative-renormalized vs. canonical non-renormalized agree within 1.3% at ε = 10⁻³).
+
+![Bond-dimension saturation vs. intermittency at K=20, lognormal (left) and binomial (right)](paper/figures/compressibility_vs_intermittency_K20.png)
+
+*Compressibility (bond dimension ÷ maximum possible) vs. intermittency at K = 20. At tight
+tolerances the ratio sits at ~1 across the whole intermittency range — the spectrum is saturated.*
 
 ### What it means — and what it does not
 
@@ -69,6 +76,9 @@ All randomness is derived from a deterministic SHA-256 seed protocol over the tu
 `(K, multiplier law, intermittency, realization index)`, so every reported number regenerates
 exactly.
 
+**Requirements:** Python 3.10+ with `numpy`, `scipy`, `matplotlib`
+(`pip install numpy scipy matplotlib`).
+
 ```bash
 # Sanity gates (run first — halt-on-failure discipline)
 python3 code/tests/test_cascade.py
@@ -86,6 +96,12 @@ python3 code/intermittency_analyze.py
 
 Brute-force SVD becomes memory-infeasible above K ≈ 24; the K ≤ 20 sweep runs comfortably on a
 laptop. Extension to higher K via tensor cross interpolation (QTCI) is future work.
+
+## Continuing the work
+
+V2 scope, sequencing, and the open questions are in [`handoff/HANDOFF.md`](handoff/HANDOFF.md)
+(with the canonical `handoff/V2_followups.md`). To rebuild the paper from source, see
+[`source/README.md`](source/README.md).
 
 ## Citation
 
