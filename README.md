@@ -55,8 +55,9 @@ build/
   assemble_combined.py        Combines the architectural (Part 1) and PoC (Part 2) sources into one document
   build_poc_doc.js            Markdown → DOCX converter used in the document pipeline
 paper/
-  figures/                    Paper diagrams (cover, architecture, signal pipeline, compressibility result)
-  (combined paper PDF + executive summary PDF — see note below)
+  quantum_full_paper.pdf          Combined paper, 55pp (Part 1 architectural perspective + Part 2 PoC measurement; SSRN 6874958)
+  quantum_executive_summary.pdf   Executive summary, 7pp (includes the PoC-results loading-layer update)
+  figures/                        Paper diagrams (cover, architecture, signal pipeline, compressibility result)
 ```
 
 ## Reproducing the result
